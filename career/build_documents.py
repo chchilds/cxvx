@@ -194,14 +194,24 @@ def job_header(doc, title, dates):
     return p
 
 
-def company_line(doc, company, location):
+def company_line(doc, company, location=None):
     p = doc.add_paragraph()
     set_paragraph_spacing(p, before=0, after=1, exact=13)
     p.paragraph_format.keep_with_next = True
     r = p.add_run(company)
     set_run_font(r, size=10.5, italic=True, color=NAVY)
-    r = p.add_run(f"  |  {location}")
-    set_run_font(r, size=10.5, color=GRAY)
+    if location:
+        r = p.add_run(f"  |  {location}")
+        set_run_font(r, size=10.5, color=GRAY)
+    return p
+
+
+def location_line(doc, location):
+    p = doc.add_paragraph()
+    set_paragraph_spacing(p, before=0, after=1, exact=13)
+    p.paragraph_format.keep_with_next = True
+    r = p.add_run(location)
+    set_run_font(r, size=10, italic=True, color=GRAY)
     return p
 
 
@@ -281,7 +291,7 @@ def add_header_block(doc):
 
 def add_experience(doc, *, resume: bool):
     section_heading(doc, "Experience")
-    company_line(doc, F.COMPANY, F.LOCATION_WORK)
+    company_line(doc, F.COMPANY)
     cisco_roles = F.ROLES
     for i, role in enumerate(cisco_roles):
         bullets = role["bullets"]
@@ -290,6 +300,10 @@ def add_experience(doc, *, resume: bool):
         if resume and role["title"].startswith("Network Engineer"):
             bullets = bullets[:1]
         job_header(doc, role["title"], role["dates"])
+        if role.get("location"):
+            location_line(doc, role["location"])
+        if role.get("linkedin_line"):
+            body(doc, role["linkedin_line"], size=10, italic=True, before=0, after=1)
         if (not resume) and role.get("note"):
             body(doc, role["note"], size=10, italic=True, before=0, after=1)
         for j, text in enumerate(bullets):
@@ -384,7 +398,7 @@ def build_resume_docx() -> Path:
         doc,
         f"Resume — {F.NAME} 2026 ({F.VERSION})",
         "Cisco EA Architect, Premium Service Seller, and Strategic Software Sales Specialist",
-        f"Word-compatible resume; Cisco certs listed as valid through December 2026; {F.LOCATION_WORK}.",
+        f"Word-compatible resume; LinkedIn-aligned {F.AS_OF} ({F.VERSION}); {F.LOCATION_CURRENT}.",
     )
     doc.save(path)
     rewrite_with_libreoffice(path)
@@ -429,7 +443,7 @@ def build_bio_docx() -> Path:
     section_heading(doc, "Contact")
     p = doc.add_paragraph()
     set_paragraph_spacing(p, before=3, after=1, exact=14)
-    r = p.add_run(f"{F.LOCATION_WORK}  ·  {F.PHONE}  ·  ")
+    r = p.add_run(f"{F.LOCATION_CURRENT}  ·  {F.PHONE}  ·  ")
     set_run_font(r, size=10.5, color=BLACK)
     add_hyperlink(p, F.EMAIL_CISCO, f"mailto:{F.EMAIL_CISCO}")
     r = p.add_run("  ·  ")
@@ -531,11 +545,15 @@ def write_markdown():
         )
 
     def experience(resume: bool) -> str:
-        lines = ["## Experience", "", f"**{F.COMPANY}**  |  {F.LOCATION_WORK}", ""]
+        lines = ["## Experience", "", f"**{F.COMPANY}**", ""]
         for role in F.ROLES:
             lines.append(f"### {role['title']}")
-            lines.append(f"*{role['dates']}*")
+            loc = f"{role['dates']}  ·  {role['location']}" if role.get("location") else role["dates"]
+            lines.append(f"*{loc}*")
             lines.append("")
+            if role.get("linkedin_line"):
+                lines.append(f"_{role['linkedin_line']}_")
+                lines.append("")
             if (not resume) and role.get("note"):
                 lines.append(f"_{role['note']}_")
                 lines.append("")
@@ -553,6 +571,7 @@ def write_markdown():
             lines.append(
                 f"- **{job['title']}**, {job['org']}, {job['location']} ({job['dates']}) — {job['text']}"
             )
+        lines.append("")
         lines.append("")
         return "\n".join(lines)
 
@@ -659,7 +678,7 @@ def write_markdown():
                 "## Sources used",
                 "",
                 "- Resume v14 and generator on [PR #9](https://github.com/chchilds/cxvx/pull/9) (`cursor/resume-update-b3b4`). Not merged to `main`.",
-                f"- Public LinkedIn: [{F.LINKEDIN_TEXT}]({F.LINKEDIN_URL}). Used only to confirm concurrent titles and to restore NCE/NOC detail that v14 had already compressed.",
+                f"- Public LinkedIn: [{F.LINKEDIN_TEXT}]({F.LINKEDIN_URL}), retrieved {F.LINKEDIN_RETRIEVED}. Wins on location, titles, dates, headlines, and same-role wording.",
                 "- Open commercial PRs on github.com/chchilds/cxvx (EA decks, PS-Sub/LCS one-pager, Tallgrass action plan). Indexed as work samples; TCV and pipeline figures are not copied into the public resume set.",
                 "",
                 "## What was stale or missing",
@@ -669,7 +688,8 @@ def write_markdown():
                 "- Dual current titles (Combined Seller from Aug 2023 and Strategic Software Sales Specialist from Oct 2019) were both listed as Present but not labeled as concurrent.",
                 "- Commercial EA / services-attach work in later PRs was not reflected as a capability on the resume.",
                 f"- {F.LOCATION_NOTE}",
-                "- Certifications are listed as valid through December 2026; recertification after that date is not in the sources.",
+                "- LinkedIn lists CCNP R&S and CCNP DC with a July 2017 expiry. Resume v14 said valid through December 2026; this set follows LinkedIn.",
+                "- Education years and credential names on LinkedIn differ from resume v14 (ECU 2014–2016 vs Completed 2018; Wake Tech A.S. 2011–2013 vs AAS 2013).",
                 "",
                 "## Open questions for Chris",
                 "",
@@ -751,7 +771,7 @@ class PdfDoc:
             self.y -= leading
         self.y -= after
 
-    def job(self, title, dates):
+    def job(self, title, dates, location=None):
         # Keep the title with the first bullet (avoid orphan headers at page bottom).
         self.ensure(72)
         self.c.setFillColor(PDF_BLACK)
@@ -761,17 +781,23 @@ class PdfDoc:
         self.c.setFont(self.font_i, 10.5)
         self.c.drawRightString(self.x1, self.y, dates)
         self.y -= 13
+        if location:
+            self.c.setFillColor(PDF_GRAY)
+            self.c.setFont(self.font_i, 10)
+            self.c.drawString(self.x0, self.y, location)
+            self.y -= 12
 
-    def company(self, company, location):
+    def company(self, company, location=None):
         self.ensure(16)
         self.c.setFillColor(PDF_NAVY)
         self.c.setFont(self.font_i, 10.5)
         left = f"{company}"
         self.c.drawString(self.x0, self.y, left)
-        w = self.c.stringWidth(left, self.font_i, 10.5)
-        self.c.setFillColor(PDF_GRAY)
-        self.c.setFont(self.font, 10.5)
-        self.c.drawString(self.x0 + w, self.y, f"  |  {location}")
+        if location:
+            w = self.c.stringWidth(left, self.font_i, 10.5)
+            self.c.setFillColor(PDF_GRAY)
+            self.c.setFont(self.font, 10.5)
+            self.c.drawString(self.x0 + w, self.y, f"  |  {location}")
         self.y -= 13
 
     def bullet(self, text):
@@ -837,14 +863,16 @@ class PdfDoc:
 
 def pdf_experience(doc: PdfDoc, resume: bool):
     doc.heading("Experience")
-    doc.company(F.COMPANY, F.LOCATION_WORK)
+    doc.company(F.COMPANY)
     for role in F.ROLES:
         bullets = role["bullets"]
         if resume and role["title"].startswith("Network Consulting"):
             bullets = bullets[:1]
         if resume and role["title"].startswith("Network Engineer"):
             bullets = bullets[:1]
-        doc.job(role["title"], role["dates"])
+        doc.job(role["title"], role["dates"], role.get("location"))
+        if role.get("linkedin_line"):
+            doc.para(role["linkedin_line"], size=10, italic=True, before=0, after=2)
         if (not resume) and role.get("note"):
             doc.para(role["note"], size=10, italic=True, before=0, after=2)
         for text in bullets:
@@ -922,7 +950,7 @@ def build_bio_pdf() -> Path:
     for para in F.BIO_PARAS:
         doc.para(para, before=3, after=6)
     doc.heading("Contact")
-    doc.para(f"{F.LOCATION_WORK}  ·  {F.PHONE}  ·  {F.EMAIL_CISCO}  ·  {F.LINKEDIN_TEXT}")
+    doc.para(f"{F.LOCATION_CURRENT}  ·  {F.PHONE}  ·  {F.EMAIL_CISCO}  ·  {F.LINKEDIN_TEXT}")
     doc.save()
     return path
 
@@ -966,10 +994,10 @@ def write_readme():
                 f"# {F.NAME} — career documents ({F.VERSION}, {F.AS_OF})",
                 "",
                 "Aligned resume, CV, executive bio, and commercial portfolio. "
-                "Facts come from resume v14 ([PR #9](https://github.com/chchilds/cxvx/pull/9)), "
-                f"the public LinkedIn profile [{F.LINKEDIN_TEXT}]({F.LINKEDIN_URL}), "
-                "and open commercial PRs in this repository. Customer TCV and pipeline figures "
-                "from those PRs are not copied here.",
+                f"LinkedIn [{F.LINKEDIN_TEXT}]({F.LINKEDIN_URL}) (retrieved {F.LINKEDIN_RETRIEVED}) "
+                "wins on location, titles, dates, and headlines. Remaining employment detail comes from "
+                "resume v14 ([PR #9](https://github.com/chchilds/cxvx/pull/9)) and open commercial PRs "
+                "in this repository. Customer TCV and pipeline figures from those PRs are not copied here.",
                 "",
                 "## Documents",
                 "",

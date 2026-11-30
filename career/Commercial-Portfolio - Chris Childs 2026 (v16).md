@@ -1,12 +1,12 @@
 # Christopher E. Childs
 
-*Premium Services Expert  ·  Strategic Software & Services Architect  ·  Cisco Sales Champion*
+*Premium Services Expert  ·  Strategic Software and Services Architect/Specialist  ·  Cisco Sales Champion*
 
-6507 Glendower Rd, Raleigh, North Carolina 27613  ·  (919) 523-8426
+Kansas City, Kansas  ·  (919) 523-8426
 
 [Chchilds@cisco.com](mailto:Chchilds@cisco.com)  ·  [Chris.E.Childs@gmail.com](mailto:Chris.E.Childs@gmail.com)  ·  [linkedin.com/in/chrischildsraleigh](https://www.linkedin.com/in/chrischildsraleigh)
 
-_Commercial portfolio 2026 (v15) · November 2026_
+_Commercial portfolio 2026 (v16) · November 2026_
 
 ## Purpose
 
@@ -39,7 +39,7 @@ Open pull requests on [github.com/chchilds/cxvx](https://github.com/chchilds/cxv
 - **PR #13** · EA 3.0 proposal deck — [Hallmark Cards Cisco Enterprise Agreement proposal PPTX](https://github.com/chchilds/cxvx/pull/13)
 - **PR #12** · Deal-financial-analysis EA deck — [Halifax Health DFA Enterprise Agreement PPTX (Proposal 9322988)](https://github.com/chchilds/cxvx/pull/12)
 - **PR #10** · Seller conversation sheet (Cisco Confidential) — [PS-Sub / LCS abilities one-pager PDF](https://github.com/chchilds/cxvx/pull/10)
-- **PR #9** · Resume v14 source (predecessor of this v15 set) — [Update Chris Childs 2026 resume with recent Cisco seller roles](https://github.com/chchilds/cxvx/pull/9)
+- **PR #9** · Resume v14 source — [Update Chris Childs 2026 resume with recent Cisco seller roles](https://github.com/chchilds/cxvx/pull/9)
 - **PR #8** · RIS execution plan — [Add Cisco Tallgrass Region RIS Assessment execution plan](https://github.com/chchilds/cxvx/pull/8)
 - **PR #7** · EA proposal deck — [Add Halifax Health Enterprise Agreement PPTX (Proposal 9327623)](https://github.com/chchilds/cxvx/pull/7)
 - **PR #4** · EA summary deck — [Add Hallmark Cards Enterprise Agreement summary PowerPoint](https://github.com/chchilds/cxvx/pull/4)

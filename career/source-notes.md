@@ -1,11 +1,11 @@
-# Source notes — Christopher E. Childs document set (v15)
+# Source notes — Christopher E. Childs document set (v16)
 
 As of November 2026. Do not invent employment history or claims beyond these sources.
 
 ## Sources used
 
 - Resume v14 and generator on [PR #9](https://github.com/chchilds/cxvx/pull/9) (`cursor/resume-update-b3b4`). Not merged to `main`.
-- Public LinkedIn: [linkedin.com/in/chrischildsraleigh](https://www.linkedin.com/in/chrischildsraleigh). Used only to confirm concurrent titles and to restore NCE/NOC detail that v14 had already compressed.
+- Public LinkedIn: [linkedin.com/in/chrischildsraleigh](https://www.linkedin.com/in/chrischildsraleigh), retrieved 30 November 2026. Wins on location, titles, dates, headlines, and same-role wording.
 - Open commercial PRs on github.com/chchilds/cxvx (EA decks, PS-Sub/LCS one-pager, Tallgrass action plan). Indexed as work samples; TCV and pipeline figures are not copied into the public resume set.
 
 ## What was stale or missing
@@ -14,13 +14,15 @@ As of November 2026. Do not invent employment history or claims beyond these sou
 - Resume v14 lived only on PR #9 and was never paired with a CV, executive bio, or commercial portfolio.
 - Dual current titles (Combined Seller from Aug 2023 and Strategic Software Sales Specialist from Oct 2019) were both listed as Present but not labeled as concurrent.
 - Commercial EA / services-attach work in later PRs was not reflected as a capability on the resume.
-- Work location on these documents is Raleigh, NC, matching resume v14 / PR #9. The public LinkedIn profile currently shows Kansas City, Kansas. Confirm with Chris before changing either.
-- Certifications are listed as valid through December 2026; recertification after that date is not in the sources.
+- Header uses Kansas City, Kansas from the LinkedIn profile (30 November 2026). The Combined Seller role location on LinkedIn is United States; these documents put Kansas City, KS on that current seat because it matches the profile. Resume v14 / PR #9 used 6507 Glendower Rd, Raleigh, NC 27613; that street address is omitted because it conflicts with the LinkedIn location. Phone is unchanged from v14 (not listed on LinkedIn).
+- LinkedIn lists CCNP R&S and CCNP DC with a July 2017 expiry. Resume v14 said valid through December 2026; this set follows LinkedIn.
+- Education years and credential names on LinkedIn differ from resume v14 (ECU 2014–2016 vs Completed 2018; Wake Tech A.S. 2011–2013 vs AAS 2013).
 
 ## Open questions for Chris
 
-- LinkedIn currently lists Kansas City, Kansas; resume v14 uses Raleigh, NC. These documents keep Raleigh.
-- Cisco certifications are listed as valid through December 2026. Recertification after that date is not in the source materials.
-- Customer EA decks and the Tallgrass action plan are Cisco Confidential indicative / pipeline materials. They are indexed as work samples, not closed-win claims, and dollar amounts from those PRs are not copied here.
-- Confirm whether the street address should remain on public GitHub copies of the resume.
+- Confirm a mailing address if the v14 Raleigh street address should be replaced rather than dropped.
+- LinkedIn lists CCNP R&S and CCNP DC as expired July 2017; resume v14 said valid through December 2026. This set follows LinkedIn. Paste current cert status if LinkedIn is stale.
+- CCDP, CCNA Voice, and CCIE Data Center written were not on the retrieved LinkedIn certs list; they remain as resume-v14 extras.
+- LinkedIn About is an older engineer blurb; the seller professional summary from v14 was kept. Paste a new About if it should replace the summary.
+- LinkedIn skills page was gated; skills were not changed.
 

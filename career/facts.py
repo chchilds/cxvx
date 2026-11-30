@@ -1,72 +1,79 @@
 """Canonical facts for Chris Childs career documents.
 
-Every claim here is taken from the v14 resume on
-https://github.com/chchilds/cxvx/pull/9, from the LinkedIn profile
-https://www.linkedin.com/in/chrischildsraleigh (public, labeled), or from
-open PRs in this repository. Nothing here invents employment, awards,
-certifications, or closed-win amounts.
+Sources: public LinkedIn https://www.linkedin.com/in/chrischildsraleigh
+(retrieved 30 Nov 2026), resume v14 on https://github.com/chchilds/cxvx/pull/9,
+and open PRs in this repository. LinkedIn wins on location, titles, dates,
+headlines, and same-role wording when they differ. Nothing here invents
+employment, awards, or customer TCV / pipeline figures.
 """
 
 from __future__ import annotations
 
 AS_OF = "November 2026"
-VERSION = "v15"
+VERSION = "v16"
+LINKEDIN_RETRIEVED = "30 November 2026"
 
 NAME = "Christopher E. Childs"
 NAME_SHORT = "Chris Childs"
+# LinkedIn headline, lightly punctuated for the resume header.
 HEADLINE = (
-    "Premium Services Expert  ·  Strategic Software & Services Architect  ·  Cisco Sales Champion"
+    "Premium Services Expert  ·  Strategic Software and Services Architect/Specialist  ·  Cisco Sales Champion"
 )
 
-# Street address and phone are from resume v14 (PR #9), confirmed there by Chris.
-ADDRESS = "6507 Glendower Rd, Raleigh, North Carolina 27613"
+# LinkedIn profile location. No street address is on LinkedIn. The v14 Raleigh
+# street address is omitted from the header because it conflicts with Kansas City.
+ADDRESS = "Kansas City, Kansas"
 PHONE = "(919) 523-8426"
 EMAIL_CISCO = "Chchilds@cisco.com"
 EMAIL_PERSONAL = "Chris.E.Childs@gmail.com"
 LINKEDIN_TEXT = "linkedin.com/in/chrischildsraleigh"
 LINKEDIN_URL = "https://www.linkedin.com/in/chrischildsraleigh"
 
-LOCATION_WORK = "Raleigh, NC"
+LOCATION_CURRENT = "Kansas City, KS"
 COMPANY = "Cisco Systems, Inc."
 
-# May 2012 start → November 2026 is 14 years 6 months. Keep the v14 "14+" wording.
 SUMMARY = (
-    "Customer-focused Cisco combined seller and solutions engineer based in Raleigh, "
-    "North Carolina, with 14+ years at Cisco spanning premium services, strategic software, "
+    "Customer-focused Cisco combined seller and solutions engineer based in Kansas City, "
+    "Kansas, with 14+ years at Cisco spanning premium services, strategic software, "
     "Enterprise Agreements, and pre-sales architecture. Designs consumption models that "
     "attach CX Enterprise Agreements (CXEA), Expert Care, Lifecycle Services, and Advanced "
     "Services to software ELAs — and converts that design work into competitive wins across "
     "security, collaboration, data center, wireless, and enterprise networking."
 )
 
-# LinkedIn (Nov 2026) lists Kansas City, Kansas; resume v14 and PR #9 use Raleigh.
-# This document set keeps Raleigh because Chris directed that update.
 LOCATION_NOTE = (
-    "Work location on these documents is Raleigh, NC, matching resume v14 / PR #9. "
-    "The public LinkedIn profile currently shows Kansas City, Kansas. "
-    "Confirm with Chris before changing either."
+    "Header uses Kansas City, Kansas from the LinkedIn profile "
+    f"({LINKEDIN_RETRIEVED}). The Combined Seller role location on LinkedIn is United States; "
+    "these documents put Kansas City, KS on that current seat because it matches the profile. "
+    "Resume v14 / PR #9 used 6507 Glendower Rd, Raleigh, NC 27613; that street address is "
+    "omitted because it conflicts with the LinkedIn location. Phone is unchanged from v14 "
+    "(not listed on LinkedIn)."
 )
 
 ROLES = [
     {
-        "title": "EA Architect & Premium Service Seller (Combined Seller)",
+        "title": "EA Architect and Premium Service Seller — Combined Seller",
         "dates": "August 2023 – Present",
         "company": COMPANY,
-        "location": LOCATION_WORK,
+        "location": "Kansas City, KS",
+        "linkedin_line": (
+            "Combo King — Cisco's unique Premium Service and Strategic Software Architect, "
+            "CXEAs, Expert Care, LCS, and AS offers."
+        ),
         "bullets": [
             "Combined seller for Cisco Premium Services and Strategic Software: architect CX Enterprise Agreements (CXEAs), Expert Care, Lifecycle Services (LCS), and Advanced Services (AS) as a single customer motion.",
             "Design software-plus-services consumption models that attach Premium Services to Enterprise Agreements and drive recurring-revenue, True Forward, and high-adoption outcomes.",
             "Partner with account teams, partners, and customers to position One Cisco architectures across networking, security, collaboration, and data center software.",
             "Produce Enterprise Agreement and CX services-attach collateral — proposal decks, deal-financial analysis, and seller one-pagers — so account teams can quote software and services as one motion.",
-            "Recognized as a Cisco Sales Champion and GSX winner for software and services sales; completed IMPACT Ready IC (Aug 2023) and FY24 Services Sales (Oct 2023).",
+            "Recognized as a Cisco Sales Champion and GSX winner for software and services sales; completed IMPACT Ready IC's (Aug 2023) and FY24 Services Sales (Oct 2023).",
         ],
     },
     {
         "title": "Strategic Software Sales Specialist",
         "dates": "October 2019 – Present",
         "company": COMPANY,
-        "location": LOCATION_WORK,
-        "note": "Concurrent with the Combined Seller role from August 2023. Both titles are current on LinkedIn and on resume v14.",
+        "location": "Denver, CO",
+        "note": "Concurrent with the Combined Seller role from August 2023. Both titles are current on LinkedIn.",
         "bullets": [
             "Lead strategic software sales for Enterprise Agreements, ELA consumption, and subscription / recurring-revenue offers across Cisco’s software portfolio.",
             "Named FY22 Americas Sales Champion, Services & Software — recognized among Cisco’s top Americas software and services sellers.",
@@ -75,12 +82,12 @@ ROLES = [
         ],
     },
     {
-        "title": "Systems Engineer, Carolina Select",
+        "title": "Systems Engineer",
         "dates": "January 2015 – October 2019",
         "company": COMPANY,
-        "location": LOCATION_WORK,
+        "location": "Raleigh, NC",
         "bullets": [
-            "Technical and engineering lead for Cisco Select healthcare, financial, and manufacturing accounts in North and South Carolina. Competitive wins in security, collaboration, data center, wireless, enterprise, management, and software, delivered with Advanced Services or partner-led engagements.",
+            "Technical and engineering coordination for Cisco Select healthcare, financial, and manufacturing accounts based in South Carolina. Competitive wins in security, collaboration, data center, wireless, enterprise, management, and software, delivered with Advanced Services or partner-led engagements.",
             "Drove blended 100% ELA / software consumption spanning UC, ONE (C1), and Security; used CloudCenter, ACI, and UCS Director in competitive data-center-to-cloud conversations modeled on Cisco-on-Cisco catalog offerings.",
             "SE of multiple quarters in Commercial; seven Carolina Select customers; customer-referenced architectures, EBCs, Global CRO travel, Cisco Live Expo for LED / UPOE with CREE, plus scripting and API use cases.",
             "Major wins in SD-WAN, Meraki, Security portfolio, and Contact Center; full post-sales and customer-excellence focus.",
@@ -90,20 +97,20 @@ ROLES = [
         "title": "Network Consulting Engineer",
         "dates": "March 2013 – January 2015",
         "company": COMPANY,
-        "location": LOCATION_WORK,
+        "location": "Raleigh-Durham, NC",
         "bullets": [
-            "Designed and implemented WAAS and ACE for production data centers (HLD, LLD, NIP); 90%+ customer-facing time; six Advanced Services enterprise customers; UCS deploy and on-site knowledge transfers with TAC and BU partners.",
-            "Configured and optimized data-center networks; worked with Cisco TAC and business units on enterprise deployments; planning and deliverables for project management; high customer response and satisfaction feedback.",
+            "Data-center design and implementation of WAAS and ACE for production environments (HLD, LLD, Network Implementation Plan); 90%+ customer-facing time; six Advanced Services enterprise customers; UCS support and deployment; on-site knowledge transfers with TAC and BU partners.",
+            "Configured and optimized data-center networks; planning and deliverables for project management; high customer response and satisfaction feedback.",
         ],
     },
     {
-        "title": "Network Engineer, Remote Management Services",
+        "title": "Network Engineer",
         "dates": "May 2012 – March 2013",
         "company": COMPANY,
-        "location": LOCATION_WORK,
+        "location": "Raleigh-Durham, NC",
         "bullets": [
-            "NOC incident handling for Cisco premier customers (Remedy, Cisco MAP, TAC): LAN/WLAN, Nexus 7000 NX-OS, ASR5k 3G, ASR9k IOS XR LTE, backhaul, TACACS+/ACS, IronPort, IPsec/VPN, BGP/OSPF/EIGRP; built handover, outage-mailer, and NMS-access processes with SLA/SLO reporting.",
-            "Global customer support including data-center RMS for a mobile wireless provider; developed web interface for interactive shift and incident handover; improved NOC immersion for new team members.",
+            "NOC incident handling for Cisco premier customers (Remedy, Cisco MAP, TAC) in Remote Management Services: LAN/WLAN, Nexus 7000 NX-OS, ASR5k 3G, ASR9k IOS XR LTE, backhaul, TACACS+/ACS, IronPort, IPsec/VPN, BGP/OSPF/EIGRP; built handover, outage-mailer, and NMS-access processes with SLA/SLO reporting.",
+            "Configured and resolved LAN/WLAN connectivity for Cisco premier customers; global customer support including data-center RMS for a mobile wireless provider; developed web interface for interactive shift and incident handover.",
         ],
     },
 ]
@@ -111,24 +118,24 @@ ROLES = [
 EARLIER = [
     {
         "title": "Realtor",
-        "org": "Smart Choice Realty and ERA United Home Realty",
-        "location": "Raleigh, NC",
-        "dates": "2006–2012",
-        "text": "Built and maintained the firm website and email server; client database search, digital photos, PDF contracts, and e-sign storage.",
+        "org": "ERA and Smart Choice Realty",
+        "location": "Raleigh-Durham, NC",
+        "dates": "January 2006 – May 2012",
+        "text": "Created and maintained a website and email server for a large real-estate firm; client database search, digital photo uploads, PDF contracts, and e-sign / image storage.",
     },
     {
-        "title": "Sales Associate / Geek Squad",
+        "title": "Geek Squad and Sales Associate",
         "org": "Best Buy",
-        "location": "Cary, NC",
-        "dates": "2004–2006",
-        "text": "Computer sales and home/small-business networking support; MVP award for Exemplary Service.",
+        "location": "Raleigh-Durham, NC",
+        "dates": "January 2004 – January 2006",
+        "text": "Computer department: customer sales and technical assistance with home and small-business networking; MVP award for Exemplary Service.",
     },
     {
         "title": "General Manager",
         "org": "Papa John’s",
-        "location": "Cary, NC",
-        "dates": "2000–2004",
-        "text": "POS/credit-card connectivity, customer database, web-ordering coupon sync, and productivity / P&L / inventory reporting.",
+        "location": "Raleigh-Durham, NC",
+        "dates": "January 2000 – January 2004",
+        "text": "Verified and troubleshot end-device and credit-card connectivity; customer database upkeep; synced in-store coupons to web ordering; productivity / P&L and inventory reporting.",
     },
 ]
 
@@ -136,26 +143,33 @@ EDUCATION = [
     {
         "school": "East Carolina University",
         "credential": "B.S., Industrial Technology",
-        "dates": "Completed 2018",
+        "dates": "2014 – 2016",
         "note": "ECU: recruiting for Cisco Advanced Services internships.",
     },
     {
         "school": "Wake Technical Community College",
-        "credential": "A.A.S., Networking Technology, GPA 3.7",
-        "dates": "2013",
-        "note": "Wake Tech: student leader / peer tutor; Disability Support Services presentation on transitioning for students with disabilities.",
+        "credential": "A.S., Networking, GPA 3.7",
+        "dates": "2011 – 2013",
+        "note": "Wake Tech: Honors; Cisco CCNP coursework. Student leader / peer tutor; Disability Support Services presentation on transitioning for students with disabilities.",
     },
 ]
 
-# v14 and PR #9: "valid through December 2026". As of 27 Nov 2026 that window
-# has not closed. Recertification after December 2026 is not in the sources.
-CERTS_CURRENT_LABEL = "Cisco certifications (listed as valid through December 2026)"
-CERTS_CURRENT = "CCNP Routing & Switching; CCDP Design; CCNP Data Center; CCNA Voice."
-SALES_ENABLEMENT = (
-    "FY24 Services Sales (Oct 2023); IMPACT Ready ICs (Aug 2023); "
-    "Cisco Recurring Revenue Metrics (Feb 2022)."
+# LinkedIn (30 Nov 2026) lists CCNP R&S and CCNP DC as expired Jul 2017.
+# Resume v14 claimed valid through December 2026; this set follows LinkedIn dates.
+CERTS_CURRENT_LABEL = "Cisco professional (LinkedIn dates)"
+CERTS_CURRENT = (
+    "CCNP Routing & Switching (issued Oct 2012, listed expiry Jul 2017); "
+    "CCNP Data Center (issued Apr 2013, listed expiry Jul 2017)."
 )
-CERTS_ADDITIONAL = "CCIE Data Center written passed (lab date Nov 2017); VCP 6.0 DCV."
+SALES_ENABLEMENT = (
+    "FY24 Services Sales (Oct 2023); IMPACT Ready IC's (Aug 2023); "
+    "Cisco Recurring Revenue Metrics (Feb 2022); Designing Cisco Enterprise Networks (Dec 2020)."
+)
+CERTS_ADDITIONAL = (
+    "VMware (on LinkedIn): VCP 6 DCV (no dates listed); VCP 5.5 DCV (Jun 2014 – Jul 2016). "
+    "From resume v14, not on the retrieved LinkedIn certs list: CCDP Design; CCNA Voice; "
+    "CCIE Data Center written passed (lab date Nov 2017)."
+)
 
 SKILLS = [
     (
@@ -235,7 +249,7 @@ WORK_SAMPLES = [
     {
         "pr": 9,
         "title": "Update Chris Childs 2026 resume with recent Cisco seller roles",
-        "kind": "Resume v14 source (predecessor of this v15 set)",
+        "kind": "Resume v14 source",
         "url": "https://github.com/chchilds/cxvx/pull/9",
     },
     {
@@ -267,7 +281,7 @@ WORK_SAMPLES = [
 BIO_PARAS = [
     (
         f"{NAME} is a Cisco Premium Services and Strategic Software combined seller "
-        f"based in Raleigh, North Carolina. He designs CX Enterprise Agreements, Expert Care, "
+        f"based in Kansas City, Kansas. He designs CX Enterprise Agreements, Expert Care, "
         f"Lifecycle Services, and Advanced Services as a single customer motion, attaching "
         f"those services to software Enterprise Agreements rather than treating them as a "
         f"follow-on quote."
@@ -275,7 +289,7 @@ BIO_PARAS = [
     (
         "Chris has been at Cisco since May 2012. He moved from Remote Management Services "
         "and Advanced Services consulting into a Carolina Select Systems Engineer role, then "
-        "into Strategic Software Sales (October 2019–present) and the Combined Seller / "
+        "into Strategic Software Sales (October 2019–present, Denver) and the Combined Seller / "
         "EA Architect seat (August 2023–present). He was named FY22 Americas Sales Champion, "
         "Services & Software, and is a Cisco Sales Champion and GSX winner for software and "
         "services sales."
@@ -284,16 +298,18 @@ BIO_PARAS = [
         "Earlier Cisco work includes competitive displacements in SD-WAN, Meraki, security, "
         "and contact center; blended ELA consumption across UC, ONE, and Security; and "
         "production data-center design and implementation of WAAS, ACE, and UCS. He holds "
-        "a B.S. in Industrial Technology from East Carolina University (2018) and an A.A.S. "
-        "in Networking Technology from Wake Technical Community College (GPA 3.7, 2013). "
-        "Cisco certifications listed on the 2026 resume — CCNP Routing & Switching, CCDP, "
-        "CCNP Data Center, and CCNA Voice — are recorded as valid through December 2026."
+        "a B.S. in Industrial Technology from East Carolina University (2014–2016) and an A.S. "
+        "in Networking from Wake Technical Community College (GPA 3.7, 2011–2013). "
+        "LinkedIn lists CCNP Routing & Switching and CCNP Data Center with a July 2017 expiry; "
+        "CCDP, CCNA Voice, and CCIE Data Center written are on the 2026 resume and were not "
+        "on the retrieved LinkedIn certs list."
     ),
 ]
 
 OPEN_QUESTIONS = [
-    "LinkedIn currently lists Kansas City, Kansas; resume v14 uses Raleigh, NC. These documents keep Raleigh.",
-    "Cisco certifications are listed as valid through December 2026. Recertification after that date is not in the source materials.",
-    "Customer EA decks and the Tallgrass action plan are Cisco Confidential indicative / pipeline materials. They are indexed as work samples, not closed-win claims, and dollar amounts from those PRs are not copied here.",
-    "Confirm whether the street address should remain on public GitHub copies of the resume.",
+    "Confirm a mailing address if the v14 Raleigh street address should be replaced rather than dropped.",
+    "LinkedIn lists CCNP R&S and CCNP DC as expired July 2017; resume v14 said valid through December 2026. This set follows LinkedIn. Paste current cert status if LinkedIn is stale.",
+    "CCDP, CCNA Voice, and CCIE Data Center written were not on the retrieved LinkedIn certs list; they remain as resume-v14 extras.",
+    "LinkedIn About is an older engineer blurb; the seller professional summary from v14 was kept. Paste a new About if it should replace the summary.",
+    "LinkedIn skills page was gated; skills were not changed.",
 ]
