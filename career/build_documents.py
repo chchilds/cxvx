@@ -60,6 +60,43 @@ def set_paragraph_spacing(p, before=0, after=0, exact=None):
         pf.line_spacing_rule = WD_LINE_SPACING.EXACTLY
         pf.line_spacing = Pt(exact)
     pf.widow_control = True
+    # Word otherwise adds Auto spacing on top of explicit before/after.
+    spacing = p._p.get_or_add_pPr().find(qn("w:spacing"))
+    if spacing is None:
+        spacing = OxmlElement("w:spacing")
+        p._p.get_or_add_pPr().append(spacing)
+    spacing.set(qn("w:beforeAutospacing"), "0")
+    spacing.set(qn("w:afterAutospacing"), "0")
+
+
+def compact_word_defaults(doc):
+    """Drop python-docx template extras that inflate page-1 gaps in Word.
+
+    The default template sets 10pt after every paragraph, 1.15 line spacing,
+    and a document grid. Those show up as empty vertical space between the
+    header, summary, and section headings even when each paragraph also has
+    explicit spacing.
+    """
+    styles_el = doc.styles.element
+    for spacing in styles_el.iter(qn("w:spacing")):
+        node = spacing.getparent()
+        while node is not None:
+            if node.tag == qn("w:docDefaults"):
+                spacing.set(qn("w:before"), "0")
+                spacing.set(qn("w:after"), "0")
+                spacing.set(qn("w:line"), "240")
+                spacing.set(qn("w:lineRule"), "auto")
+                break
+            node = node.getparent()
+    normal = doc.styles["Normal"]
+    nfp = normal.paragraph_format
+    nfp.space_before = Pt(0)
+    nfp.space_after = Pt(0)
+    nfp.line_spacing = 1.0
+    sectPr = doc.sections[0]._sectPr
+    grid = sectPr.find(qn("w:docGrid"))
+    if grid is not None:
+        sectPr.remove(grid)
 
 
 def add_bottom_border(paragraph, color=RULE, size="12"):
@@ -148,6 +185,7 @@ def new_doc(footer_label: str) -> Document:
     section.page_width = Inches(8.5)
     section.page_height = Inches(11)
 
+    compact_word_defaults(doc)
     normal = doc.styles["Normal"]
     normal.font.name = "Calibri"
     normal.font.size = Pt(10.5)
@@ -174,7 +212,7 @@ def new_doc(footer_label: str) -> Document:
 
 def section_heading(doc, text):
     p = doc.add_paragraph()
-    set_paragraph_spacing(p, before=8, after=3, exact=15)
+    set_paragraph_spacing(p, before=4, after=2, exact=14)
     p.paragraph_format.keep_with_next = True
     run = p.add_run(text.upper())
     set_run_font(run, size=12, bold=True, color=NAVY)
@@ -184,7 +222,7 @@ def section_heading(doc, text):
 
 def job_header(doc, title, dates):
     p = doc.add_paragraph()
-    set_paragraph_spacing(p, before=5, after=0, exact=14)
+    set_paragraph_spacing(p, before=3, after=0, exact=14)
     p.paragraph_format.keep_with_next = True
     p.paragraph_format.tab_stops.add_tab_stop(Inches(7.2), WD_TAB_ALIGNMENT.RIGHT)
     r = p.add_run(title)
@@ -261,25 +299,25 @@ def skill_row(doc, label, items):
 def add_header_block(doc):
     name = doc.add_paragraph()
     name.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    set_paragraph_spacing(name, before=0, after=1, exact=28)
+    set_paragraph_spacing(name, before=0, after=0, exact=24)
     r = name.add_run(F.NAME.upper())
     set_run_font(r, size=22, bold=True, color=NAVY)
 
     tag = doc.add_paragraph()
     tag.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    set_paragraph_spacing(tag, before=0, after=4, exact=14)
+    set_paragraph_spacing(tag, before=0, after=1, exact=13)
     r = tag.add_run(F.HEADLINE)
     set_run_font(r, size=11, italic=True, color=GRAY)
 
     contact = doc.add_paragraph()
     contact.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    set_paragraph_spacing(contact, before=0, after=2, exact=13)
+    set_paragraph_spacing(contact, before=0, after=1, exact=13)
     r = contact.add_run(f"{F.ADDRESS}  ·  {F.PHONE}")
     set_run_font(r, size=10.5, color=BLACK)
 
     emails = doc.add_paragraph()
     emails.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    set_paragraph_spacing(emails, before=0, after=2, exact=13)
+    set_paragraph_spacing(emails, before=0, after=1, exact=13)
     add_hyperlink(emails, F.EMAIL_CISCO, f"mailto:{F.EMAIL_CISCO}")
     r = emails.add_run("  ·  ")
     set_run_font(r, size=10.5, color=BLACK)
@@ -391,7 +429,7 @@ def build_resume_docx() -> Path:
     doc = new_doc(f"Resume 2026 ({F.VERSION})")
     add_header_block(doc)
     section_heading(doc, "Professional Summary")
-    body(doc, F.SUMMARY, before=3, after=1)
+    body(doc, F.SUMMARY, before=1, after=1)
     add_experience(doc, resume=True)
     add_education_certs_skills(doc)
     stamp_core(
@@ -749,15 +787,15 @@ class PdfDoc:
 
     def heading(self, text):
         self.ensure(22)
-        self.y -= 10
+        self.y -= 4
         self.c.setFillColor(PDF_NAVY)
         self.c.setFont(self.font_b, 12)
         self.c.drawString(self.x0, self.y, text.upper())
-        self.y -= 4
+        self.y -= 3
         self.c.setStrokeColor(PDF_NAVY)
         self.c.setLineWidth(0.8)
         self.c.line(self.x0, self.y, self.x1, self.y)
-        self.y -= 12
+        self.y -= 8
 
     def para(self, text, size=10.5, leading=13, italic=False, color=PDF_BLACK, before=2, after=4):
         font = self.font_i if italic else self.font
@@ -838,15 +876,15 @@ class PdfDoc:
         self.c.setFillColor(PDF_NAVY)
         self.c.setFont(self.font_b, 20)
         self.c.drawCentredString(self.W / 2, self.y, F.NAME.upper())
-        self.y -= 16
+        self.y -= 14
         self.c.setFillColor(PDF_GRAY)
         self.c.setFont(self.font_i, 11)
         self.c.drawCentredString(self.W / 2, self.y, F.HEADLINE)
-        self.y -= 14
+        self.y -= 13
         self.c.setFillColor(PDF_BLACK)
         self.c.setFont(self.font, 10.5)
         self.c.drawCentredString(self.W / 2, self.y, f"{F.ADDRESS}  ·  {F.PHONE}")
-        self.y -= 13
+        self.y -= 12
         self.c.setFillColor(PDF_NAVY)
         self.c.setFont(self.font, 10.5)
         self.c.drawCentredString(
@@ -854,7 +892,7 @@ class PdfDoc:
             self.y,
             f"{F.EMAIL_CISCO}  ·  {F.EMAIL_PERSONAL}  ·  {F.LINKEDIN_TEXT}",
         )
-        self.y -= 8
+        self.y -= 4
 
     def save(self):
         self._footer()
@@ -915,7 +953,7 @@ def build_resume_pdf() -> Path:
     doc = PdfDoc(path, f"Resume 2026 ({F.VERSION})")
     doc.header_block()
     doc.heading("Professional Summary")
-    doc.para(F.SUMMARY, before=2, after=2)
+    doc.para(F.SUMMARY, before=1, after=1)
     pdf_experience(doc, resume=True)
     pdf_edu_certs_skills(doc)
     doc.save()
