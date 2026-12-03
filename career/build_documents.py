@@ -727,7 +727,7 @@ def write_markdown():
                 "- Commercial EA / services-attach work in later PRs was not reflected as a capability on the resume.",
                 f"- {F.LOCATION_NOTE}",
                 "- LinkedIn lists CCNP R&S and CCNP DC with a July 2017 expiry. Resume v14 said valid through December 2026; this set follows LinkedIn.",
-                "- Education years and credential names on LinkedIn differ from resume v14 (ECU 2014–2016 vs Completed 2018; Wake Tech A.S. 2011–2013 vs AAS 2013).",
+                "- Education years and credential names on LinkedIn differ from resume v14 (ECU 2014–2016 vs Completed 2018; Wake Tech A.S. 2011–2013 vs AAS 2013). LinkedIn also lists North Carolina State University, Biology / Biological Sciences, 1997–2001, with no degree.",
                 "",
                 "## Open questions for Chris",
                 "",

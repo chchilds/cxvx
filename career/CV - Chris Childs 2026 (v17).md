@@ -6,7 +6,7 @@ Kansas City, Kansas  ·  (919) 523-8426
 
 [Chchilds@cisco.com](mailto:Chchilds@cisco.com)  ·  [Chris.E.Childs@gmail.com](mailto:Chris.E.Childs@gmail.com)  ·  [linkedin.com/in/chrischildsraleigh](https://www.linkedin.com/in/chrischildsraleigh)
 
-_Curriculum vitae 2026 (v16) · November 2026_
+_Curriculum vitae 2026 (v17) · December 2026_
 
 ## Professional Summary
 
@@ -71,6 +71,8 @@ _Concurrent with the Combined Seller role from August 2023. Both titles are curr
   *2014 – 2016*. ECU: recruiting for Cisco Advanced Services internships.
 - **Wake Technical Community College** — A.S., Networking, GPA 3.7  
   *2011 – 2013*. Wake Tech: Honors; Cisco CCNP coursework. Student leader / peer tutor; Disability Support Services presentation on transitioning for students with disabilities.
+- **North Carolina State University** — Biology / Biological Sciences  
+  *1997 – 2001*. NCSU: listed on LinkedIn with no degree or credential.
 
 ## Certifications & Training
 

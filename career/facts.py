@@ -1,7 +1,7 @@
 """Canonical facts for Chris Childs career documents.
 
 Sources: public LinkedIn https://www.linkedin.com/in/chrischildsraleigh
-(retrieved 30 Nov 2026), resume v14 on https://github.com/chchilds/cxvx/pull/9,
+(retrieved 3 Dec 2026), resume v14 on https://github.com/chchilds/cxvx/pull/9,
 and open PRs in this repository. LinkedIn wins on location, titles, dates,
 headlines, and same-role wording when they differ. Nothing here invents
 employment, awards, or customer TCV / pipeline figures.
@@ -9,9 +9,9 @@ employment, awards, or customer TCV / pipeline figures.
 
 from __future__ import annotations
 
-AS_OF = "November 2026"
-VERSION = "v16"
-LINKEDIN_RETRIEVED = "30 November 2026"
+AS_OF = "December 2026"
+VERSION = "v17"
+LINKEDIN_RETRIEVED = "3 December 2026"
 
 NAME = "Christopher E. Childs"
 NAME_SHORT = "Chris Childs"
@@ -152,9 +152,15 @@ EDUCATION = [
         "dates": "2011 – 2013",
         "note": "Wake Tech: Honors; Cisco CCNP coursework. Student leader / peer tutor; Disability Support Services presentation on transitioning for students with disabilities.",
     },
+    {
+        "school": "North Carolina State University",
+        "credential": "Biology / Biological Sciences",
+        "dates": "1997 – 2001",
+        "note": "NCSU: listed on LinkedIn with no degree or credential.",
+    },
 ]
 
-# LinkedIn (30 Nov 2026) lists CCNP R&S and CCNP DC as expired Jul 2017.
+# LinkedIn (3 Dec 2026) lists CCNP R&S and CCNP DC as expired Jul 2017.
 # Resume v14 claimed valid through December 2026; this set follows LinkedIn dates.
 CERTS_CURRENT_LABEL = "Cisco professional (LinkedIn dates)"
 CERTS_CURRENT = (
@@ -300,6 +306,8 @@ BIO_PARAS = [
         "production data-center design and implementation of WAAS, ACE, and UCS. He holds "
         "a B.S. in Industrial Technology from East Carolina University (2014–2016) and an A.S. "
         "in Networking from Wake Technical Community College (GPA 3.7, 2011–2013). "
+        "LinkedIn also lists Biology / Biological Sciences at North Carolina State University "
+        "(1997–2001) with no degree shown. "
         "LinkedIn lists CCNP Routing & Switching and CCNP Data Center with a July 2017 expiry; "
         "CCDP, CCNA Voice, and CCIE Data Center written are on the 2026 resume and were not "
         "on the retrieved LinkedIn certs list."
@@ -312,4 +320,5 @@ OPEN_QUESTIONS = [
     "CCDP, CCNA Voice, and CCIE Data Center written were not on the retrieved LinkedIn certs list; they remain as resume-v14 extras.",
     "LinkedIn About is an older engineer blurb; the seller professional summary from v14 was kept. Paste a new About if it should replace the summary.",
     "LinkedIn skills page was gated; skills were not changed.",
+    "LinkedIn lists North Carolina State University, Biology / Biological Sciences, 1997–2001, with no degree. Confirm whether that line should stay.",
 ]
