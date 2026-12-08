@@ -726,7 +726,7 @@ def write_markdown():
                 "- Dual current titles (Combined Seller from Aug 2023 and Strategic Software Sales Specialist from Oct 2019) were both listed as Present but not labeled as concurrent.",
                 "- Commercial EA / services-attach work in later PRs was not reflected as a capability on the resume.",
                 f"- {F.LOCATION_NOTE}",
-                "- LinkedIn lists CCNP R&S and CCNP DC with a July 2017 expiry. Resume v14 said valid through December 2026; this set follows LinkedIn.",
+                "- CCNP Enterprise (mapped from the former CCNP R&S listing) and CCNP Data Center are valid through December 8, 2029 per Chris (8 December 2026). LinkedIn still showed July 2017 expiry; these documents follow Chris.",
                 "- Education years and credential names on LinkedIn differ from resume v14 (ECU 2014–2016 vs Completed 2018; Wake Tech A.S. 2011–2013 vs AAS 2013). LinkedIn also lists North Carolina State University, Biology / Biological Sciences, 1997–2001, with no degree.",
                 "",
                 "## Open questions for Chris",

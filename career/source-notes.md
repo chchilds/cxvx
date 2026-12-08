@@ -1,4 +1,4 @@
-# Source notes — Christopher E. Childs document set (v17)
+# Source notes — Christopher E. Childs document set (v18)
 
 As of December 2026. Do not invent employment history or claims beyond these sources.
 
@@ -15,13 +15,13 @@ As of December 2026. Do not invent employment history or claims beyond these sou
 - Dual current titles (Combined Seller from Aug 2023 and Strategic Software Sales Specialist from Oct 2019) were both listed as Present but not labeled as concurrent.
 - Commercial EA / services-attach work in later PRs was not reflected as a capability on the resume.
 - Header uses Kansas City, Kansas from the LinkedIn profile (3 December 2026). The Combined Seller role location on LinkedIn is United States; these documents put Kansas City, KS on that current seat because it matches the profile. Resume v14 / PR #9 used 6507 Glendower Rd, Raleigh, NC 27613; that street address is omitted because it conflicts with the LinkedIn location. Phone is unchanged from v14 (not listed on LinkedIn).
-- LinkedIn lists CCNP R&S and CCNP DC with a July 2017 expiry. Resume v14 said valid through December 2026; this set follows LinkedIn.
+- CCNP Enterprise (mapped from the former CCNP R&S listing) and CCNP Data Center are valid through December 8, 2029 per Chris (8 December 2026). LinkedIn still showed July 2017 expiry; these documents follow Chris.
 - Education years and credential names on LinkedIn differ from resume v14 (ECU 2014–2016 vs Completed 2018; Wake Tech A.S. 2011–2013 vs AAS 2013). LinkedIn also lists North Carolina State University, Biology / Biological Sciences, 1997–2001, with no degree.
 
 ## Open questions for Chris
 
 - Confirm a mailing address if the v14 Raleigh street address should be replaced rather than dropped.
-- LinkedIn lists CCNP R&S and CCNP DC as expired July 2017; resume v14 said valid through December 2026. This set follows LinkedIn. Paste current cert status if LinkedIn is stale.
+- CCNP Enterprise and CCNP Data Center are listed valid through December 8, 2029 per Chris (8 December 2026). LinkedIn still showed July 2017 expiry.
 - CCDP, CCNA Voice, and CCIE Data Center written were not on the retrieved LinkedIn certs list; they remain as resume-v14 extras.
 - LinkedIn About is an older engineer blurb; the seller professional summary from v14 was kept. Paste a new About if it should replace the summary.
 - LinkedIn skills page was gated; skills were not changed.

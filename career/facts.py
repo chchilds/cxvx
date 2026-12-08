@@ -3,14 +3,15 @@
 Sources: public LinkedIn https://www.linkedin.com/in/chrischildsraleigh
 (retrieved 3 Dec 2026), resume v14 on https://github.com/chchilds/cxvx/pull/9,
 and open PRs in this repository. LinkedIn wins on location, titles, dates,
-headlines, and same-role wording when they differ. Nothing here invents
+headlines, and same-role wording when they differ, except CCNP validity
+dates Chris confirmed on 8 December 2026. Nothing here invents
 employment, awards, or customer TCV / pipeline figures.
 """
 
 from __future__ import annotations
 
 AS_OF = "December 2026"
-VERSION = "v17"
+VERSION = "v18"
 LINKEDIN_RETRIEVED = "3 December 2026"
 
 NAME = "Christopher E. Childs"
@@ -160,12 +161,13 @@ EDUCATION = [
     },
 ]
 
-# LinkedIn (3 Dec 2026) lists CCNP R&S and CCNP DC as expired Jul 2017.
-# Resume v14 claimed valid through December 2026; this set follows LinkedIn dates.
-CERTS_CURRENT_LABEL = "Cisco professional (LinkedIn dates)"
+# Chris confirmed 8 Dec 2026: CCNP Data Center and CCNP Enterprise valid
+# through December 8, 2029. CCNP Enterprise maps to the former CCNP R&S listing.
+# LinkedIn still showed Jul 2017 expiry; these dates follow Chris, not LinkedIn.
+CERTS_CURRENT_LABEL = "Cisco professional"
 CERTS_CURRENT = (
-    "CCNP Routing & Switching (issued Oct 2012, listed expiry Jul 2017); "
-    "CCNP Data Center (issued Apr 2013, listed expiry Jul 2017)."
+    "CCNP Enterprise (formerly Routing & Switching; issued Oct 2012, valid through December 8, 2029); "
+    "CCNP Data Center (issued Apr 2013, valid through December 8, 2029)."
 )
 SALES_ENABLEMENT = (
     "FY24 Services Sales (Oct 2023); IMPACT Ready IC's (Aug 2023); "
@@ -308,7 +310,8 @@ BIO_PARAS = [
         "in Networking from Wake Technical Community College (GPA 3.7, 2011–2013). "
         "LinkedIn also lists Biology / Biological Sciences at North Carolina State University "
         "(1997–2001) with no degree shown. "
-        "LinkedIn lists CCNP Routing & Switching and CCNP Data Center with a July 2017 expiry; "
+        "CCNP Enterprise (formerly Routing & Switching) and CCNP Data Center are valid through "
+        "December 8, 2029 (Chris confirmed 8 December 2026). "
         "CCDP, CCNA Voice, and CCIE Data Center written are on the 2026 resume and were not "
         "on the retrieved LinkedIn certs list."
     ),
@@ -316,7 +319,7 @@ BIO_PARAS = [
 
 OPEN_QUESTIONS = [
     "Confirm a mailing address if the v14 Raleigh street address should be replaced rather than dropped.",
-    "LinkedIn lists CCNP R&S and CCNP DC as expired July 2017; resume v14 said valid through December 2026. This set follows LinkedIn. Paste current cert status if LinkedIn is stale.",
+    "CCNP Enterprise and CCNP Data Center are listed valid through December 8, 2029 per Chris (8 December 2026). LinkedIn still showed July 2017 expiry.",
     "CCDP, CCNA Voice, and CCIE Data Center written were not on the retrieved LinkedIn certs list; they remain as resume-v14 extras.",
     "LinkedIn About is an older engineer blurb; the seller professional summary from v14 was kept. Paste a new About if it should replace the summary.",
     "LinkedIn skills page was gated; skills were not changed.",

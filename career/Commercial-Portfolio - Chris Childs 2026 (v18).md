@@ -6,7 +6,7 @@ Kansas City, Kansas  ·  (919) 523-8426
 
 [Chchilds@cisco.com](mailto:Chchilds@cisco.com)  ·  [Chris.E.Childs@gmail.com](mailto:Chris.E.Childs@gmail.com)  ·  [linkedin.com/in/chrischildsraleigh](https://www.linkedin.com/in/chrischildsraleigh)
 
-_Commercial portfolio 2026 (v17) · December 2026_
+_Commercial portfolio 2026 (v18) · December 2026_
 
 ## Purpose
 

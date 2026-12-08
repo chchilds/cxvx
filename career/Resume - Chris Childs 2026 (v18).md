@@ -6,13 +6,11 @@ Kansas City, Kansas  ·  (919) 523-8426
 
 [Chchilds@cisco.com](mailto:Chchilds@cisco.com)  ·  [Chris.E.Childs@gmail.com](mailto:Chris.E.Childs@gmail.com)  ·  [linkedin.com/in/chrischildsraleigh](https://www.linkedin.com/in/chrischildsraleigh)
 
-_Curriculum vitae 2026 (v17) · December 2026_
+_Resume 2026 (v18) · December 2026_
 
 ## Professional Summary
 
 Customer-focused Cisco combined seller and solutions engineer based in Kansas City, Kansas, with 14+ years at Cisco spanning premium services, strategic software, Enterprise Agreements, and pre-sales architecture. Designs consumption models that attach CX Enterprise Agreements (CXEA), Expert Care, Lifecycle Services, and Advanced Services to software ELAs — and converts that design work into competitive wins across security, collaboration, data center, wireless, and enterprise networking.
-
-The Combined Seller (August 2023–present) and Strategic Software Sales Specialist (October 2019–present) titles are concurrent. Both are current on the 2026 resume and on LinkedIn.
 
 ## Experience
 
@@ -32,8 +30,6 @@ _Combo King — Cisco's unique Premium Service and Strategic Software Architect,
 ### Strategic Software Sales Specialist
 *October 2019 – Present  ·  Denver, CO*
 
-_Concurrent with the Combined Seller role from August 2023. Both titles are current on LinkedIn._
-
 - Lead strategic software sales for Enterprise Agreements, ELA consumption, and subscription / recurring-revenue offers across Cisco’s software portfolio.
 - Named FY22 Americas Sales Champion, Services & Software — recognized among Cisco’s top Americas software and services sellers.
 - Translate security, collaboration, networking, and data center software into customer consumption and adoption plans; completed Cisco Recurring Revenue Metrics (Feb 2022).
@@ -51,13 +47,11 @@ _Concurrent with the Combined Seller role from August 2023. Both titles are curr
 *March 2013 – January 2015  ·  Raleigh-Durham, NC*
 
 - Data-center design and implementation of WAAS and ACE for production environments (HLD, LLD, Network Implementation Plan); 90%+ customer-facing time; six Advanced Services enterprise customers; UCS support and deployment; on-site knowledge transfers with TAC and BU partners.
-- Configured and optimized data-center networks; planning and deliverables for project management; high customer response and satisfaction feedback.
 
 ### Network Engineer
 *May 2012 – March 2013  ·  Raleigh-Durham, NC*
 
 - NOC incident handling for Cisco premier customers (Remedy, Cisco MAP, TAC) in Remote Management Services: LAN/WLAN, Nexus 7000 NX-OS, ASR5k 3G, ASR9k IOS XR LTE, backhaul, TACACS+/ACS, IronPort, IPsec/VPN, BGP/OSPF/EIGRP; built handover, outage-mailer, and NMS-access processes with SLA/SLO reporting.
-- Configured and resolved LAN/WLAN connectivity for Cisco premier customers; global customer support including data-center RMS for a mobile wireless provider; developed web interface for interactive shift and incident handover.
 
 ### Earlier career
 
@@ -76,7 +70,7 @@ _Concurrent with the Combined Seller role from August 2023. Both titles are curr
 
 ## Certifications & Training
 
-- **Cisco professional (LinkedIn dates):** CCNP Routing & Switching (issued Oct 2012, listed expiry Jul 2017); CCNP Data Center (issued Apr 2013, listed expiry Jul 2017).
+- **Cisco professional:** CCNP Enterprise (formerly Routing & Switching; issued Oct 2012, valid through December 8, 2029); CCNP Data Center (issued Apr 2013, valid through December 8, 2029).
 - **Sales enablement:** FY24 Services Sales (Oct 2023); IMPACT Ready IC's (Aug 2023); Cisco Recurring Revenue Metrics (Feb 2022); Designing Cisco Enterprise Networks (Dec 2020).
 - **Additional:** VMware (on LinkedIn): VCP 6 DCV (no dates listed); VCP 5.5 DCV (Jun 2014 – Jul 2016). From resume v14, not on the retrieved LinkedIn certs list: CCDP Design; CCNA Voice; CCIE Data Center written passed (lab date Nov 2017).
 
