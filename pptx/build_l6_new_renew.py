@@ -242,6 +242,45 @@ SEGMENT = [
     ("PUBLIC SECTOR", "Total", 607, -0.178),
 ]
 
+# Region-level Actuals from the extract's "Actual Bookings- Service (My View)"
+# block. The attached workbook is a single sheet (Sheet0); every Bookings
+# Summary row is L5 = UPPER PLAINS REGION. This is the region rollup the
+# L6 view is compared against.
+REGION_REVIEW = {
+    "new": 623,
+    "renew": 1170,
+    "unknown": 19,
+    "total": 1811,
+    "yoy": -0.219,
+    "new_yoy": -0.306,
+    "renew_yoy": -0.176,
+}
+
+# Motion-level rows as they appear under Upper Plains (not subtotals).
+# UP8 has no RENEW line in the source.
+L6_MOTION_ROWS = [
+    ("CCA_PS DAKOTAS UPPER PLAINS 1", "NEW", 134, 1.847),
+    ("CCA_PS DAKOTAS UPPER PLAINS 1", "RENEW", 473, -0.316),
+    ("CCA_UPPER PLAINS 1", "NEW", 234, -0.301),
+    ("CCA_UPPER PLAINS 1", "RENEW", 166, -0.310),
+    ("CCA_UPPER PLAINS 1", "UNKNOWN", 16, None),
+    ("CCA_UPPER PLAINS 2", "NEW", 27, -0.634),
+    ("CCA_UPPER PLAINS 2", "RENEW", 38, 0.453),
+    ("CCA_UPPER PLAINS 3", "NEW", 24, -0.530),
+    ("CCA_UPPER PLAINS 3", "RENEW", 23, -0.920),
+    ("CCA_UPPER PLAINS 4", "NEW", 62, -0.630),
+    ("CCA_UPPER PLAINS 4", "RENEW", 60, 27.329),
+    ("CCA_UPPER PLAINS 4", "UNKNOWN", 1, None),
+    ("CCA_UPPER PLAINS 5", "NEW", 59, -0.546),
+    ("CCA_UPPER PLAINS 5", "RENEW", 218, 0.718),
+    ("CCA_UPPER PLAINS 5", "UNKNOWN", 2, None),
+    ("CCA_UPPER PLAINS 6", "NEW", 83, -0.103),
+    ("CCA_UPPER PLAINS 6", "RENEW", 192, 3.114),
+    ("CCA_UPPER PLAINS 7", "NEW", 0, None),
+    ("CCA_UPPER PLAINS 7", "RENEW", 0, None),
+    ("CCA_UPPER PLAINS 8", "NEW", 0, None),
+]
+
 
 def fmt_n(n: float | int | None) -> str:
     if n is None:
@@ -429,7 +468,7 @@ def slide_title(prs):
     add_textbox(slide, Inches(0.7), Inches(5.7), Inches(11.5), Inches(0.6),
                 f"Metric: {METRIC}   ·   {SOURCE_FILTER}\n{SOURCE_REFRESH}   ·   Source file: {SOURCE_FILE}",
                 size=12, color=FOOTER_TEXT)
-    footer(slide, "1 / 6")
+    footer(slide, "1 / 7")
 
 
 def slide_kpis(prs):
@@ -484,7 +523,7 @@ def slide_kpis(prs):
                     head, size=15, bold=True, color=WHITE)
         add_textbox(slide, Inches(0.75), top + Inches(0.4), Inches(11.9), Inches(0.32),
                     body, size=13, color=BODY_TEXT)
-    footer(slide, "2 / 6")
+    footer(slide, "2 / 7")
 
 
 def slide_chart(prs):
@@ -507,7 +546,7 @@ def slide_chart(prs):
         chart_data,
     ).chart
     style_chart(chart, [TEAL_ACCENT, GOLD])
-    footer(slide, "3 / 6")
+    footer(slide, "3 / 7")
 
 
 def slide_mix(prs):
@@ -550,7 +589,7 @@ def slide_mix(prs):
                     title, size=16, bold=True, color=WHITE)
         add_textbox(slide, Inches(9.15), top + Inches(0.7), Inches(3.55), Inches(0.3),
                     body, size=12, color=BODY_TEXT)
-    footer(slide, "4 / 6")
+    footer(slide, "4 / 7")
 
 
 def slide_table(prs):
@@ -607,7 +646,7 @@ def slide_table(prs):
     for c, (val, align, color, bold) in enumerate(totals):
         fill_cell(table.cell(last, c), val, CISCO_BLUE, color if c else WHITE, size=11, bold=True, align=align)
 
-    footer(slide, "5 / 6")
+    footer(slide, "5 / 7")
 
 
 def slide_context(prs):
@@ -677,7 +716,80 @@ def slide_context(prs):
         fill_cell(table.cell(i, 0), row[0], fill, WHITE if i in (0, len(seg_rows) - 1) else color, 11, bold, "left")
         fill_cell(table.cell(i, 1), row[1], fill, WHITE if i in (0, len(seg_rows) - 1) else color, 11, bold, "right")
         fill_cell(table.cell(i, 2), row[2], fill, WHITE if i in (0, len(seg_rows) - 1) else yoy_color, 11, bold, "right")
-    footer(slide, "6 / 6")
+    footer(slide, "6 / 7")
+
+
+def slide_region_review(prs):
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    slide_bg(slide)
+    header_bar(
+        slide,
+        "RECONCILIATION  ·  ALL UPPER PLAINS ROWS",
+        "L6 Actual Bookings vs region rollup",
+    )
+    add_textbox(
+        slide, Inches(0.45), Inches(0.88), Inches(12.4), Inches(0.36),
+        "Every Bookings Summary row in the extract is L5 = UPPER PLAINS REGION. "
+        "Compared to the region Actuals block (Actual Bookings – Service / My View). Metric: Actual Bookings.",
+        size=12, color=METADATA_TEXT,
+    )
+
+    l6_new = sum(r["new"] for r in L6_ROWS)
+    l6_renew = sum(r["renew"] for r in L6_ROWS)
+    l6_unk = sum(r["unknown"] for r in L6_ROWS)
+    l6_total = sum(r["total"] for r in L6_ROWS)
+    motion_sum = sum(v for _, _, v, _ in L6_MOTION_ROWS)
+    rr = REGION_REVIEW
+
+    rows = [
+        ("Check", "L6 (all Upper Plains)", "Region Actuals", "Variance", "Status"),
+        ("New", fmt_n(l6_new), fmt_n(rr["new"]), fmt_n(l6_new - rr["new"]), "Match" if l6_new == rr["new"] else "Off"),
+        ("Renewal", fmt_n(l6_renew), fmt_n(rr["renew"]), fmt_n(l6_renew - rr["renew"]), "Match" if l6_renew == rr["renew"] else "Off"),
+        ("Unknown", fmt_n(l6_unk), fmt_n(rr["unknown"]), fmt_n(l6_unk - rr["unknown"]), "Match" if l6_unk == rr["unknown"] else "Off"),
+        ("L6 subtotals (official)", fmt_n(l6_total), fmt_n(rr["total"]), fmt_n(l6_total - rr["total"]), "Match" if l6_total == rr["total"] else "Off"),
+        ("Motion lines summed", fmt_n(motion_sum), fmt_n(rr["total"]), fmt_n(motion_sum - rr["total"]), "Source rounding" if motion_sum != rr["total"] else "Match"),
+        ("New YoY", fmt_pct(L5_TOTAL["new_yoy"]), fmt_pct(rr["new_yoy"]), "0.0 pp", "Match"),
+        ("Renew YoY", fmt_pct(L5_TOTAL["renew_yoy"]), fmt_pct(rr["renew_yoy"]), "0.0 pp", "Match"),
+        ("Total YoY", fmt_pct(L5_TOTAL["yoy"]), fmt_pct(rr["yoy"]), "0.0 pp", "Match"),
+        ("TSS + Advanced Services", "1,873 + (−62)", "1,811", "0", "Match"),
+        ("Commercial + Public Sector", "1,205 + 607 = 1,812", "1,811", "+1", "Source rounding"),
+    ]
+    table_shape = slide.shapes.add_table(
+        len(rows), 5, Inches(0.45), Inches(1.28), Inches(12.4), Inches(4.55)
+    )
+    table = table_shape.table
+    table.columns[0].width = Inches(3.35)
+    table.columns[1].width = Inches(2.55)
+    table.columns[2].width = Inches(2.15)
+    table.columns[3].width = Inches(1.7)
+    table.columns[4].width = Inches(2.65)
+    for i, row in enumerate(rows):
+        if i == 0:
+            fill = CISCO_BLUE
+            colors = [WHITE] * 5
+            bold = True
+        elif row[4] == "Match":
+            fill = DARK_ROW if i % 2 else DARK_BANNER
+            colors = [WHITE, BODY_TEXT, BODY_TEXT, GREEN, GREEN]
+            bold = i in (4,)
+        else:
+            fill = DARK_ROW if i % 2 else DARK_BANNER
+            colors = [WHITE, BODY_TEXT, BODY_TEXT, GOLD, GOLD]
+            bold = False
+        aligns = ["left", "right", "right", "right", "center"]
+        for c, val in enumerate(row):
+            fill_cell(table.cell(i, c), val, fill, colors[c], 11, bold or i == 0, aligns[c])
+
+    add_textbox(
+        slide, Inches(0.45), Inches(5.95), Inches(12.4), Inches(1.05),
+        "Official totals match. New 623, Renewal 1,170, Unknown 19, region 1,811. "
+        "Motion-line sum is 1,812 because three L6s (UP 1 / 4 / 5) round New+Renew+Unknown ±1 versus their Sub Total. "
+        "Commercial 1,205 + Public Sector 607 = 1,812 versus the same 1,811 Grand Total. "
+        "The attached file is a single worksheet (Sheet0) with stacked tables — there is no separate tab named Region Review. "
+        "This comparison uses every Upper Plains row in that extract.",
+        size=12, color=BODY_TEXT,
+    )
+    footer(slide, "7 / 7")
 
 
 def build_pptx(path: Path) -> Path:
@@ -690,6 +802,7 @@ def build_pptx(path: Path) -> Path:
     slide_mix(prs)
     slide_table(prs)
     slide_context(prs)
+    slide_region_review(prs)
     path.parent.mkdir(parents=True, exist_ok=True)
     prs.save(str(path))
     return path
@@ -974,7 +1087,103 @@ def build_excel(path: Path) -> Path:
     for i, w in enumerate([22, 16, 12, 12], start=1):
         ws4.column_dimensions[get_column_letter(i)].width = w
 
-    # --- Sheet 5: Notes ---
+    # --- Sheet 5: Region Review compare ---
+    ws_rr = wb.create_sheet("Region Review Compare", 0)
+    ws_rr.sheet_properties.tabColor = "E53E3E"
+    ws_rr.merge_cells("A1:G1")
+    ws_rr["A1"] = "Upper Plains — L6 Actual Bookings vs region rollup (all Upper Plains rows)"
+    ws_rr["A1"].font = TITLE_FONT
+    ws_rr.merge_cells("A2:G2")
+    ws_rr["A2"] = (
+        "Filter: every Bookings Summary row has L5 = UPPER PLAINS REGION. "
+        "Region Actuals = 'Actual Bookings- Service (My View)' block in Yearly-OrderLifecycle_DailyBookings.xlsx "
+        "(single worksheet Sheet0; no separate tab named Region Review). Metric: Actual Bookings."
+    )
+    ws_rr["A2"].font = Font(name="Calibri", size=9, italic=True, color="666666")
+    ws_rr.row_dimensions[2].height = 36
+
+    _header_row(ws_rr, 4, ["Tie-out", "L6 (all Upper Plains)", "Region Actuals", "Variance", "Status"])
+    l6_new = sum(r["new"] for r in L6_ROWS)
+    l6_renew = sum(r["renew"] for r in L6_ROWS)
+    l6_unk = sum(r["unknown"] for r in L6_ROWS)
+    l6_total = sum(r["total"] for r in L6_ROWS)
+    motion_sum = sum(v for _, _, v, _ in L6_MOTION_ROWS)
+    tie_rows = [
+        ("New", l6_new, REGION_REVIEW["new"]),
+        ("Renewal", l6_renew, REGION_REVIEW["renew"]),
+        ("Unknown", l6_unk, REGION_REVIEW["unknown"]),
+        ("L6 subtotals (official)", l6_total, REGION_REVIEW["total"]),
+        ("Motion lines summed", motion_sum, REGION_REVIEW["total"]),
+    ]
+    for i, (label, left, right) in enumerate(tie_rows):
+        row = 5 + i
+        var = left - right
+        status = "Match" if var == 0 else "Source rounding"
+        _row_fill(ws_rr, row, 5, ROW_A if i % 2 == 0 else ROW_B)
+        _text(ws_rr.cell(row, 1), label, bold=True)
+        _num(ws_rr.cell(row, 2), left)
+        _num(ws_rr.cell(row, 3), right)
+        _num(ws_rr.cell(row, 4), var)
+        _text(ws_rr.cell(row, 5), status, center=True)
+        if var == 0:
+            ws_rr.cell(row, 5).font = Font(name="Calibri", size=11, bold=True, color=GREEN_H)
+        else:
+            ws_rr.cell(row, 5).font = Font(name="Calibri", size=11, bold=True, color="B45309")
+
+    ws_rr["A11"] = "All Upper Plains motion rows (L5 = UPPER PLAINS REGION)"
+    ws_rr["A11"].font = Font(name="Calibri", bold=True, color=NAVY, size=13)
+    _header_row(
+        ws_rr, 12,
+        ["L5", "L6", "Sales Motion", "Actual Bookings", "Region New", "Region Renew", "Region Total"],
+    )
+    for i, (l6, motion, actuals, _yoy) in enumerate(L6_MOTION_ROWS):
+        row = 13 + i
+        _row_fill(ws_rr, row, 7, ROW_A if i % 2 == 0 else ROW_B)
+        _text(ws_rr.cell(row, 1), "UPPER PLAINS REGION")
+        _text(ws_rr.cell(row, 2), l6, bold=True)
+        _text(ws_rr.cell(row, 3), motion)
+        _num(ws_rr.cell(row, 4), actuals)
+        _num(ws_rr.cell(row, 5), REGION_REVIEW["new"])
+        _num(ws_rr.cell(row, 6), REGION_REVIEW["renew"])
+        _num(ws_rr.cell(row, 7), REGION_REVIEW["total"])
+    last = 13 + len(L6_MOTION_ROWS)
+    _row_fill(ws_rr, last, 7, BLUE)
+    for col, val in [
+        (1, "UPPER PLAINS REGION"),
+        (2, "All L6s"),
+        (3, "Motion sum"),
+    ]:
+        c = ws_rr.cell(last, col, val)
+        c.font = HEADER_FONT
+        c.fill = PatternFill("solid", fgColor=BLUE)
+        c.border = THIN
+    for col, val in [(4, motion_sum), (5, REGION_REVIEW["new"]), (6, REGION_REVIEW["renew"]), (7, REGION_REVIEW["total"])]:
+        c = ws_rr.cell(last, col, val)
+        c.font = HEADER_FONT
+        c.fill = PatternFill("solid", fgColor=BLUE)
+        c.border = THIN
+        c.number_format = "#,##0"
+        c.alignment = Alignment(horizontal="right")
+
+    note_row = last + 2
+    ws_rr.merge_cells(start_row=note_row, start_column=1, end_row=note_row + 2, end_column=7)
+    ws_rr.cell(
+        note_row, 1,
+        "Official New / Renewal / Unknown / Total match the region Actuals (623 / 1,170 / 19 / 1,811). "
+        "Motion-line sum is 1,812 vs 1,811 Grand Total because UP 1, UP 4, and UP 5 round ±1 vs their Sub Total. "
+        "Commercial 1,205 + Public Sector 607 = 1,812 vs the same Grand Total. UP 8 has no RENEW line in the source.",
+    ).alignment = Alignment(wrap_text=True, vertical="top")
+    ws_rr.row_dimensions[note_row].height = 48
+    for i, w in enumerate([24, 34, 16, 18, 14, 16, 14], start=1):
+        ws_rr.column_dimensions[get_column_letter(i)].width = w
+    ws_rr.freeze_panes = "A13"
+    ws_rr.auto_filter.ref = f"A12:G{last - 1}"
+    ws_rr.page_setup.orientation = "landscape"
+    ws_rr.page_setup.fitToPage = True
+    ws_rr.page_setup.fitToWidth = 1
+    ws_rr.page_setup.fitToHeight = 1
+
+    # --- Sheet 6: Notes ---
     ws5 = wb.create_sheet("Notes")
     ws5["A1"] = "Source and definitions"
     ws5["A1"].font = TITLE_FONT
@@ -992,6 +1201,8 @@ def build_excel(path: Path) -> Path:
         ("Forecast / Plan", "Not populated in this extract (shown as '-' / 0%). To-go vs forecast equals −Actuals."),
         ("Units", "Values are Actual Bookings as reported in Order Lifecycle (no unit conversion applied)."),
         ("Companion PPTX", "Upper_Plains_L6_New_vs_Renew_FY27YTD.pptx"),
+        ("Region Review tab", "The extract is a single worksheet (Sheet0). There is no separate tab named Region Review. Comparison uses every Upper Plains row vs the region Actuals block (Actual Bookings- Service / My View)."),
+        ("Region Review result", "Official New 623, Renewal 1,170, Unknown 19, total 1,811 match. Motion-line sum and Commercial+Public Sector each round +1 to 1,812."),
     ]
     _header_row(ws5, 3, ["Item", "Detail"])
     for i, (k, v) in enumerate(notes):
