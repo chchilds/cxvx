@@ -281,7 +281,7 @@ def add_header_footer(slide, prs, page, pages, footer):
         Inches(0.14),
         Inches(10.4),
         Inches(0.5),
-        "NEW and RENEW by L6  ·  Upper Plains Region  ·  Service YTD",
+        "Actual bookings  ·  NEW and RENEW by L6  ·  Upper Plains  ·  Service YTD",
         size=16,
         bold=True,
         color=WHITE,
@@ -381,8 +381,8 @@ def build(xlsx_path: Path, out_path: Path):
     top_renew = max(by_l6.values(), key=lambda r: r["RENEW"])
 
     footer = (
-        "Source: Yearly-OrderLifecycle_DailyBookings.xlsx  ·  Service Annual Actuals  ·  DEC FY2027  ·  "
-        "Refreshed 13 Dec 2026 8:00 PM PST (11:00 PM EST)  ·  101 of 265 days (YTD −38%)"
+        "Metric: Actual bookings  ·  Source: Yearly-OrderLifecycle_DailyBookings.xlsx  ·  "
+        "Service Annual Actuals  ·  DEC FY2027  ·  Refreshed 13 Dec 2026 8:00 PM PST (11:00 PM EST)"
     )
 
     prs = Presentation()
@@ -423,16 +423,16 @@ def build(xlsx_path: Path, out_path: Path):
         Inches(2.4),
         Inches(12),
         Inches(0.45),
-        "Upper Plains Region  ·  Heartland–Gulf Commercial Operation  ·  Commercial Central Area",
+        "Actual bookings  ·  Upper Plains Region  ·  Heartland–Gulf Commercial Operation",
         size=16,
         color=RGBColor(0xC5, 0xD0, 0xDC),
     )
     add_shape(s, Inches(0.7), Inches(2.95), Inches(2.2), Inches(0.06), CYAN)
 
     headline = [
-        ("NEW", fmt_num(region["NEW"]), region["yoy_new"]),
-        ("RENEW", fmt_num(region["RENEW"]), region["yoy_renew"]),
-        ("Total actuals", fmt_num(grand_total), data["grand"]["yoy"]),
+        ("NEW actual bookings", fmt_num(region["NEW"]), region["yoy_new"]),
+        ("RENEW actual bookings", fmt_num(region["RENEW"]), region["yoy_renew"]),
+        ("Actual bookings", fmt_num(grand_total), data["grand"]["yoy"]),
     ]
     yoy_on_navy = {True: RGBColor(0x86, 0xEF, 0xAC), False: RGBColor(0xFD, 0xBA, 0x74)}
     x = Inches(0.7)
@@ -445,7 +445,7 @@ def build(xlsx_path: Path, out_path: Path):
 
     facts = [
         ("Period", "FY2027 YTD  ·  December"),
-        ("Motion", "NEW vs RENEW actual bookings"),
+        ("Metric", "Actual bookings"),
         ("Grain", "L6 sales territories"),
         ("Refresh", "13 Dec 2026, 8:00 PM PST"),
     ]
@@ -461,7 +461,7 @@ def build(xlsx_path: Path, out_path: Path):
         Inches(6.55),
         Inches(12),
         Inches(0.4),
-        "YTD −38%  ·  101 of 265 days  ·  Service / Annual / Actuals",
+        "YTD −38%  ·  101 of 265 days  ·  Service / Annual  ·  Actual bookings",
         size=12,
         color=RGBColor(0x9A, 0xB0, 0xC2),
     )
@@ -476,14 +476,14 @@ def build(xlsx_path: Path, out_path: Path):
         Inches(0.82),
         Inches(12.5),
         Inches(0.4),
-        "Region snapshot",
+        "Actual bookings — region snapshot",
         size=22,
         bold=True,
         color=NAVY,
     )
 
     cards = [
-        ("Total actuals", fmt_num(grand_total), f"YoY {fmt_pct(data['grand']['yoy'])}", yoy_color(data["grand"]["yoy"]), NAVY),
+        ("Actual bookings", fmt_num(grand_total), f"YoY {fmt_pct(data['grand']['yoy'])}", yoy_color(data["grand"]["yoy"]), NAVY),
         ("NEW", fmt_num(region["NEW"]), f"{new_share:.1f}% of total  ·  YoY {fmt_pct(region['yoy_new'])}", yoy_color(region["yoy_new"]), CYAN),
         ("RENEW", fmt_num(region["RENEW"]), f"{renew_share:.1f}% of total  ·  YoY {fmt_pct(region['yoy_renew'])}", yoy_color(region["yoy_renew"]), RENEW_BLUE),
         ("RENEW / NEW", f"{mix_ratio:.1f}x" if mix_ratio else "—", f"Unknown {fmt_num(region['UNKNOWN'])} not in mix", MUTED, NAVY_MID),
@@ -501,7 +501,7 @@ def build(xlsx_path: Path, out_path: Path):
         add_textbox(s, left + Inches(0.28), Inches(2.32), card_w - Inches(0.4), Inches(0.4), sub, size=11, color=sub_color)
 
     takeaway = (
-        f"RENEW is the larger motion ({fmt_num(region['RENEW'])} vs {fmt_num(region['NEW'])} NEW). "
+        f"Actual bookings: RENEW {fmt_num(region['RENEW'])} vs NEW {fmt_num(region['NEW'])}. "
         f"Both are down year over year; NEW is weaker ({fmt_pct(region['yoy_new'])}) than RENEW ({fmt_pct(region['yoy_renew'])}). "
         f"Largest NEW is {top_new['short']} ({fmt_num(top_new['NEW'])}). "
         f"Largest RENEW is {top_renew['short']} ({fmt_num(top_renew['RENEW'])})."
@@ -513,7 +513,7 @@ def build(xlsx_path: Path, out_path: Path):
     add_textbox(s, Inches(0.7), Inches(3.34), Inches(12.0), Inches(0.48), takeaway, size=13, color=NAVY)
 
     # Rank table of L6
-    add_textbox(s, Inches(0.4), Inches(4.02), Inches(12.5), Inches(0.32), "L6 ranked by actual bookings", size=14, bold=True, color=NAVY)
+    add_textbox(s, Inches(0.4), Inches(4.02), Inches(12.5), Inches(0.32), "Actual bookings by L6, ranked", size=14, bold=True, color=NAVY)
 
     ranked = [r for r in chart_rows]
     rows_n = len(ranked) + 1
@@ -526,7 +526,7 @@ def build(xlsx_path: Path, out_path: Path):
     table.columns[4].width = Inches(2.06)
     table.columns[5].width = Inches(2.07)
 
-    headers = ["L6", "NEW", "RENEW", "L6 total", "NEW mix", "RENEW mix"]
+    headers = ["L6", "NEW", "RENEW", "Actual bookings", "NEW mix", "RENEW mix"]
     for j, h in enumerate(headers):
         set_cell(table.cell(0, j), h, size=10, bold=True, color=WHITE, fill=NAVY, align=PP_ALIGN.RIGHT if j else PP_ALIGN.LEFT)
 
@@ -563,7 +563,7 @@ def build(xlsx_path: Path, out_path: Path):
         Inches(1.18),
         Inches(12.5),
         Inches(0.3),
-        "Clustered columns, ranked by L6 total. Zero-actual L6s are omitted and listed in the footnote.",
+        "Metric: Actual bookings. Clustered columns, ranked by Actual bookings. Zero L6s are omitted and listed in the footnote.",
         size=12,
         color=SLATE,
     )
@@ -581,9 +581,19 @@ def build(xlsx_path: Path, out_path: Path):
         chart_data,
     ).chart
     style_chart(chart)
+    chart.value_axis.has_title = True
+    axis_tf = chart.value_axis.axis_title.text_frame
+    axis_p = axis_tf.paragraphs[0]
+    axis_p.clear()
+    axis_run = axis_p.add_run()
+    axis_run.text = "Actual bookings"
+    axis_run.font.size = Pt(11)
+    axis_run.font.bold = False
+    axis_run.font.name = "Calibri"
+    axis_run.font.color.rgb = SLATE
 
     zero_note = (
-        "Not shown (zero actuals): " + ", ".join(r["short"] for r in zero_rows) + "."
+        "Not shown (zero actual bookings): " + ", ".join(r["short"] for r in zero_rows) + "."
         if zero_rows
         else ""
     )
@@ -609,7 +619,7 @@ def build(xlsx_path: Path, out_path: Path):
         Inches(0.82),
         Inches(12.5),
         Inches(0.36),
-        "L6 detail — NEW, RENEW, mix, and YoY",
+        "Actual bookings by L6 — NEW, RENEW, mix, and YoY",
         size=22,
         bold=True,
         color=NAVY,
@@ -620,7 +630,7 @@ def build(xlsx_path: Path, out_path: Path):
         Inches(1.18),
         Inches(12.5),
         Inches(0.28),
-        "Mix is NEW or RENEW as a share of that L6’s NEW+RENEW. Unknown is shown separately and is not in the mix.",
+        "Values are Actual bookings. Mix is NEW or RENEW as a share of that L6’s NEW+RENEW. Unknown is shown separately and is not in the mix.",
         size=12,
         color=SLATE,
     )
@@ -631,7 +641,7 @@ def build(xlsx_path: Path, out_path: Path):
         "NEW YoY",
         "RENEW",
         "RENEW YoY",
-        "L6 total",
+        "Actual bookings",
         "NEW mix",
         "RENEW mix",
         "Unknown",
@@ -696,7 +706,7 @@ def build(xlsx_path: Path, out_path: Path):
         Inches(6.55),
         Inches(12.5),
         Inches(0.42),
-        "Reported grand total is "
+        "Reported Actual bookings grand total is "
         + fmt_num(grand_total)
         + f" (NEW {fmt_num(region['NEW'])} + RENEW {fmt_num(region['RENEW'])} + unknown {fmt_num(region['UNKNOWN'])} "
         "round to 1,812). Component rows are already rounded in the source. "
@@ -714,7 +724,7 @@ def build(xlsx_path: Path, out_path: Path):
         Inches(0.82),
         Inches(12.5),
         Inches(0.36),
-        "Motion mix by L6 and contribution to region NEW / RENEW",
+        "Actual bookings mix by L6 and contribution to region NEW / RENEW",
         size=20,
         bold=True,
         color=NAVY,
