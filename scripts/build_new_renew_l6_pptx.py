@@ -16,7 +16,7 @@ from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_LEGEND_POSITION
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.oxml.ns import qn
-from pptx.util import Emu, Inches, Pt
+from pptx.util import Inches, Pt
 from lxml import etree
 
 # --- palette ---
@@ -96,7 +96,6 @@ def add_shape(slide, left, top, width, height, fill, line=None, rounded=False, a
             shp.adjustments[0] = adj
         except Exception:
             pass
-    shp.shadow.inherit = False
     return shp
 
 
@@ -105,7 +104,15 @@ def _disable_shadow(shape):
     effect = sp_pr.find(qn("a:effectLst"))
     if effect is not None:
         sp_pr.remove(effect)
-    sp_pr.append(etree.Element(qn("a:effectLst")))
+
+
+def _line_element(tag):
+    ln = etree.Element(qn(tag))
+    ln.set("w", "6350")
+    solid = etree.SubElement(ln, qn("a:solidFill"))
+    srgb = etree.SubElement(solid, qn("a:srgbClr"))
+    srgb.set("val", "D7DEE5")
+    return ln
 
 
 def set_cell(cell, text, size=11, bold=False, color=NAVY, fill=None, align=PP_ALIGN.RIGHT, anchor=MSO_ANCHOR.MIDDLE):
@@ -117,32 +124,43 @@ def set_cell(cell, text, size=11, bold=False, color=NAVY, fill=None, align=PP_AL
     p.alignment = align
     p.space_before = Pt(0)
     p.space_after = Pt(0)
-    _set_run(p.add_run(), text, size, bold, color)
+    run = p.runs[0] if p.runs else p.add_run()
+    _set_run(run, text, size, bold, color)
     cell.vertical_anchor = anchor
     if fill is not None:
         cell.fill.solid()
         cell.fill.fore_color.rgb = fill
     else:
         cell.fill.background()
-    # thin grid
-    tc = cell._tc
-    tc_pr = tc.get_or_add_tcPr()
-    for edge, tag in (
-        ("lnL", "a:lnL"),
-        ("lnR", "a:lnR"),
-        ("lnT", "a:lnT"),
-        ("lnB", "a:lnB"),
-    ):
-        ln = tc_pr.find(qn(tag))
-        if ln is None:
-            ln = etree.SubElement(tc_pr, qn(tag))
-        ln.set("w", str(Emu(Pt(0.5))))
-        srgb = ln.find(qn("a:solidFill"))
-        if srgb is not None:
-            ln.remove(srgb)
-        solid = etree.SubElement(ln, qn("a:solidFill"))
-        srgb_el = etree.SubElement(solid, qn("a:srgbClr"))
-        srgb_el.set("val", "D7DEE5")
+    # OOXML requires lnL/lnR/lnT/lnB before any fill on <a:tcPr>.
+    tc_pr = cell._tc.get_or_add_tcPr()
+    for tag in ("a:lnL", "a:lnR", "a:lnT", "a:lnB"):
+        existing = tc_pr.find(qn(tag))
+        if existing is not None:
+            tc_pr.remove(existing)
+    for i, tag in enumerate(("a:lnL", "a:lnR", "a:lnT", "a:lnB")):
+        tc_pr.insert(i, _line_element(tag))
+
+
+def ensure_scaling(ax_elm, min_val=None, max_val=None):
+    """Rebuild c:scaling in schema order: orientation, max, min."""
+    scaling = ax_elm.find(qn("c:scaling"))
+    if scaling is None:
+        scaling = etree.Element(qn("c:scaling"))
+        ax_id = ax_elm.find(qn("c:axId"))
+        idx = list(ax_elm).index(ax_id) + 1 if ax_id is not None else 0
+        ax_elm.insert(idx, scaling)
+    for child in list(scaling):
+        scaling.remove(child)
+    orient = etree.SubElement(scaling, qn("c:orientation"))
+    orient.set("val", "minMax")
+    if max_val is not None:
+        el = etree.SubElement(scaling, qn("c:max"))
+        el.set("val", str(max_val))
+    if min_val is not None:
+        el = etree.SubElement(scaling, qn("c:min"))
+        el.set("val", str(min_val))
+    return scaling
 
 
 def fmt_num(n):
@@ -313,7 +331,7 @@ def add_header_footer(slide, prs, page, pages, footer):
     )
 
 
-def style_chart(chart, new_color=CYAN, renew_color=RENEW_BLUE):
+def style_chart(chart, new_color=CYAN, renew_color=RENEW_BLUE, stacked=False):
     chart.has_legend = True
     chart.legend.position = XL_LEGEND_POSITION.TOP
     chart.legend.include_in_layout = False
@@ -323,16 +341,16 @@ def style_chart(chart, new_color=CYAN, renew_color=RENEW_BLUE):
 
     plot = chart.plots[0]
     plot.has_data_labels = True
-    plot.gap_width = 70
-    plot.overlap = -10
+    plot.gap_width = 60 if stacked else 70
+    plot.overlap = 100 if stacked else 0
     dls = plot.data_labels
     dls.font.size = Pt(9)
     dls.font.bold = True
     dls.font.color.rgb = NAVY
     dls.font.name = "Calibri"
-    dls.number_format = "#,##0"
+    dls.number_format = '0"%"' if stacked else "#,##0"
     try:
-        dls.position = XL_LABEL_POSITION.OUTSIDE_END
+        dls.position = XL_LABEL_POSITION.CENTER if stacked else XL_LABEL_POSITION.OUTSIDE_END
     except Exception:
         pass
 
@@ -342,7 +360,7 @@ def style_chart(chart, new_color=CYAN, renew_color=RENEW_BLUE):
     value.tick_labels.font.size = Pt(10)
     value.tick_labels.font.color.rgb = SLATE
     value.tick_labels.font.name = "Calibri"
-    value.tick_labels.number_format = "#,##0"
+    value.tick_labels.number_format = '0"%"' if stacked else "#,##0"
     value.format.line.color.rgb = LINE
     value.has_title = False
 
@@ -354,11 +372,16 @@ def style_chart(chart, new_color=CYAN, renew_color=RENEW_BLUE):
     cat.format.line.color.rgb = LINE
     cat.has_title = False
 
-    chart.chart_style = 10
     for series, color in zip(chart.series, (new_color, renew_color)):
         series.format.fill.solid()
         series.format.fill.fore_color.rgb = color
         series.format.line.fill.background()
+
+    if stacked:
+        ensure_scaling(value._element, min_val=0, max_val=100)
+    else:
+        ensure_scaling(value._element)
+    ensure_scaling(cat._element)
 
 
 def build(xlsx_path: Path, out_path: Path):
@@ -582,15 +605,15 @@ def build(xlsx_path: Path, out_path: Path):
     ).chart
     style_chart(chart)
     chart.value_axis.has_title = True
-    axis_tf = chart.value_axis.axis_title.text_frame
-    axis_p = axis_tf.paragraphs[0]
-    axis_p.clear()
-    axis_run = axis_p.add_run()
-    axis_run.text = "Actual bookings"
-    axis_run.font.size = Pt(11)
-    axis_run.font.bold = False
-    axis_run.font.name = "Calibri"
-    axis_run.font.color.rgb = SLATE
+    title_p = chart.value_axis.axis_title.text_frame.paragraphs[0]
+    title_p.text = "Actual bookings"
+    for run in title_p.runs:
+        run.font.size = Pt(11)
+        run.font.bold = False
+        run.font.name = "Calibri"
+        run.font.color.rgb = SLATE
+    ensure_scaling(chart.value_axis._element)
+    ensure_scaling(chart.category_axis._element)
 
     zero_note = (
         "Not shown (zero actual bookings): " + ", ".join(r["short"] for r in zero_rows) + "."
@@ -745,21 +768,7 @@ def build(xlsx_path: Path, out_path: Path):
         Inches(5.5),
         mix_data,
     ).chart
-    style_chart(chart)
-    chart.value_axis.tick_labels.number_format = '0"%"'
-    chart.plots[0].has_data_labels = True
-    chart.plots[0].data_labels.number_format = '0"%"'
-    chart.plots[0].gap_width = 60
-    # 100% stacked: pin the value axis at 0–100 via OOXML.
-    ax = chart.value_axis._element
-    scaling = ax.find(qn("c:scaling"))
-    if scaling is None:
-        scaling = etree.SubElement(ax, qn("c:scaling"))
-    for tag, val in (("c:min", "0"), ("c:max", "100")):
-        el = scaling.find(qn(tag))
-        if el is None:
-            el = etree.SubElement(scaling, qn(tag))
-        el.set("val", val)
+    style_chart(chart, stacked=True)
 
     # contribution callouts
     panel = add_shape(s, Inches(7.85), Inches(1.35), Inches(5.05), Inches(5.2), WHITE, rounded=True, adj=0.04)
